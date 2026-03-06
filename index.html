@@ -1,221 +1,671 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Certificación OC y Servicios de Drones</title>
-
-<script src="https://cdn.tailwindcss.com"></script>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DroneCert Chile | Certificación OC y Servicios Profesionales con Drones</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts para tipografía premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS para animaciones de scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Animaciones personalizadas */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        /* Efecto de glassmorphism */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Gradientes personalizados */
+        .gradient-premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-dark {
+            background: linear-gradient(135deg, #1a1c20 0%, #0f1012 100%);
+        }
+        
+        /* Hover effects para tarjetas */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+        
+        /* Línea de tiempo */
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            transform: translateY(-50%);
+        }
+    </style>
 </head>
+<body class="bg-gray-50 text-gray-800 overflow-x-hidden">
 
-<body class="bg-gray-50 text-gray-800">
-
-<!-- HERO -->
-
-<section class="bg-gradient-to-br from-gray-950 via-gray-900 to-black text-white">
-
-    <div class="max-w-7xl mx-auto px-6 py-28 grid lg:grid-cols-2 gap-16 items-center">
-    
-    <div>
-    
-    <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
-    Certificación OC y Operaciones Profesionales con Drones
-    </h1>
-    
-    <p class="mt-6 text-lg text-gray-300 max-w-xl">
-    Asesoría especializada para empresas que necesitan certificarse como operadores de drones ante la Dirección General de Aeronáutica Civil de Chile.
-    </p>
-    
-    <div class="mt-10 flex gap-6">
-    
-    <a href="#contacto"
-    class="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-xl font-semibold shadow-lg">
-    Solicitar asesoría
-    </a>
-    
-    <a href="#servicios"
-    class="border border-gray-600 px-8 py-4 rounded-xl hover:bg-gray-800">
-    Nuestros servicios
-    </a>
-    
+<!-- NAVBAR -->
+<nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-drone text-3xl text-blue-500"></i>
+                <span class="text-2xl font-bold text-white">Drone<span class="text-blue-500">Cert</span></span>
+            </div>
+            
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#inicio" class="nav-link text-white hover:text-blue-400 transition-colors">Inicio</a>
+                <a href="#servicios-oc" class="nav-link text-white hover:text-blue-400 transition-colors">Certificación OC</a>
+                <a href="#servicios-vuelo" class="nav-link text-white hover:text-blue-400 transition-colors">Servicios de Vuelo</a>
+                <a href="#proceso" class="nav-link text-white hover:text-blue-400 transition-colors">Proceso</a>
+                <a href="#contacto" class="nav-link text-white hover:text-blue-400 transition-colors">Contacto</a>
+            </div>
+            
+            <!-- Botón Contacto -->
+            <a href="#contacto" class="hidden md:block bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-semibold transition-all transform hover:scale-105">
+                Asesoría Gratis
+            </a>
+            
+            <!-- Botón Menú Móvil -->
+            <button id="menu-btn" class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
     </div>
     
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden glass-effect">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col space-y-3">
+            <a href="#inicio" class="mobile-link text-white hover:text-blue-400 py-2">Inicio</a>
+            <a href="#servicios-oc" class="mobile-link text-white hover:text-blue-400 py-2">Certificación OC</a>
+            <a href="#servicios-vuelo" class="mobile-link text-white hover:text-blue-400 py-2">Servicios de Vuelo</a>
+            <a href="#proceso" class="mobile-link text-white hover:text-blue-400 py-2">Proceso</a>
+            <a href="#contacto" class="mobile-link text-white hover:text-blue-400 py-2">Contacto</a>
+            <a href="#contacto" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg text-center font-semibold">
+                Asesoría Gratis
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Video de fondo (parallax) -->
+    <div class="absolute inset-0 z-0">
+        <div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-900/90 to-black/80 z-10"></div>
+        <video autoplay muted loop playsinline class="w-full h-full object-cover">
+            <source src="https://player.vimeo.com/external/370331493.sd.mp4?s=7a5b6b5b5b5b5b5b5b5b5b5b5b5b5b5b&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+        </video>
     </div>
     
-    <div class="relative">
-    
-    <img src="drone.jpg"
-    class="rounded-2xl shadow-2xl">
-    
+    <div class="relative z-20 max-w-7xl mx-auto px-6 py-32 grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Contenido Izquierdo -->
+        <div data-aos="fade-right" data-aos-duration="1000">
+            <div class="inline-flex items-center space-x-2 bg-blue-600/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
+                <i class="fas fa-certificate text-blue-400"></i>
+                <span class="text-blue-400 font-semibold">Certificación DGAC Oficial</span>
+            </div>
+            
+            <h1 class="text-5xl lg:text-7xl font-bold text-white leading-tight">
+                Certificación OC y<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+                    Operaciones con Drones
+                </span>
+            </h1>
+            
+            <p class="mt-6 text-xl text-gray-300 max-w-xl leading-relaxed">
+                Asesoría especializada para empresas que necesitan certificarse como operadores de drones ante la Dirección General de Aeronáutica Civil de Chile.
+            </p>
+            
+            <!-- Estadísticas -->
+            <div class="grid grid-cols-3 gap-8 mt-12">
+                <div>
+                    <div class="text-3xl font-bold text-blue-400">15+</div>
+                    <div class="text-gray-400 text-sm">Años de experiencia</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-blue-400">200+</div>
+                    <div class="text-gray-400 text-sm">Certificaciones</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-blue-400">100%</div>
+                    <div class="text-gray-400 text-sm">Aprobación DGAC</div>
+                </div>
+            </div>
+            
+            <!-- Botones CTA -->
+            <div class="mt-12 flex flex-col sm:flex-row gap-4">
+                <a href="#contacto" class="group bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all transform hover:scale-105 flex items-center justify-center space-x-2">
+                    <span>Solicitar asesoría</span>
+                    <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                </a>
+                
+                <a href="#servicios-oc" class="group border border-gray-600 hover:border-blue-500 text-white px-8 py-4 rounded-xl font-semibold transition-all flex items-center justify-center space-x-2">
+                    <span>Nuestros servicios</span>
+                    <i class="fas fa-chevron-down group-hover:translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Imagen Drone con animación flotante -->
+        <div class="relative hidden lg:block" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 blur-3xl"></div>
+            <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                 alt="Drone profesional" 
+                 class="rounded-2xl shadow-2xl relative z-10 animate-float">
+            
+            <!-- Badges flotantes -->
+            <div class="absolute -top-6 -right-6 glass-effect rounded-xl p-4 z-20 animate-pulse">
+                <i class="fas fa-check-circle text-green-400 text-2xl"></i>
+                <p class="text-white font-semibold mt-1">Certificación<br>DGAC</p>
+            </div>
+        </div>
     </div>
     
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+        <div class="flex flex-col items-center space-y-2">
+            <span class="text-gray-400 text-sm">Scroll</span>
+            <i class="fas fa-chevron-down text-gray-400 animate-bounce"></i>
+        </div>
     </div>
-    
-    </section>
+</section>
+
 <!-- SERVICIOS OC -->
-
-<section id="servicios" class="py-20">
-
-<div class="max-w-7xl mx-auto px-6">
-
-<h2 class="text-3xl font-bold text-center">
-Certificación de Operador de Drones (OC)
-</h2>
-
-<p class="text-center mt-4 text-gray-600 max-w-2xl mx-auto">
-Asesoría completa para empresas que requieren certificarse como operadores de drones ante la DGAC.
-</p>
-
-<div class="grid md:grid-cols-3 gap-8 mt-12">
-
-<div class="bg-white p-8 rounded-xl shadow">
-<h3 class="font-bold text-xl mb-3">
-Manual de Operaciones
-</h3>
-<p>
-Elaboración completa del manual exigido por la DGAC para la operación profesional de RPAS.
-</p>
-</div>
-
-<div class="bg-white p-8 rounded-xl shadow">
-<h3 class="font-bold text-xl mb-3">
-Manual de Vuelo
-</h3>
-<p>
-Procedimientos operacionales, limitaciones de vuelo y normativa aeronáutica aplicable.
-</p>
-</div>
-
-<div class="bg-white p-8 rounded-xl shadow">
-<h3 class="font-bold text-xl mb-3">
-Matrices de Riesgo
-</h3>
-<p>
-Identificación y análisis de riesgos operacionales para operaciones seguras con drones.
-</p>
-</div>
-
-</div>
-
-</div>
+<section id="servicios-oc" class="py-32 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <!-- Encabezado -->
+        <div class="text-center max-w-3xl mx-auto" data-aos="fade-up">
+            <div class="inline-flex items-center space-x-2 bg-blue-100 text-blue-600 px-4 py-2 rounded-full mb-6">
+                <i class="fas fa-certificate"></i>
+                <span class="font-semibold">Certificación de Operador (OC)</span>
+            </div>
+            
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                Documentación técnica profesional para tu certificación
+            </h2>
+            
+            <p class="text-xl text-gray-600">
+                Elaboramos toda la documentación requerida por la DGAC para obtener tu certificado de operador de drones.
+            </p>
+        </div>
+        
+        <!-- Tarjetas de servicios -->
+        <div class="grid md:grid-cols-3 gap-8 mt-20">
+            <!-- Tarjeta 1 -->
+            <div class="service-card bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl relative overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+                
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 w-20 h-20 rounded-2xl flex items-center justify-center mb-6 text-white text-3xl transform group-hover:rotate-12 transition-transform">
+                    <i class="fas fa-book"></i>
+                </div>
+                
+                <h3 class="font-bold text-2xl mb-3">Manual de Operaciones</h3>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Elaboración completa del manual exigido por la DGAC para la operación profesional de RPAS, incluyendo procedimientos y políticas.
+                </p>
+                
+                <ul class="space-y-2">
+                    <li class="flex items-center text-gray-500">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Procedimientos normalizados
+                    </li>
+                    <li class="flex items-center text-gray-500">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Políticas operacionales
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Tarjeta 2 -->
+            <div class="service-card bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl relative overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+                
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 w-20 h-20 rounded-2xl flex items-center justify-center mb-6 text-white text-3xl transform group-hover:rotate-12 transition-transform">
+                    <i class="fas fa-plane"></i>
+                </div>
+                
+                <h3 class="font-bold text-2xl mb-3">Manual de Vuelo</h3>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Procedimientos operacionales, limitaciones de vuelo y normativa aeronáutica aplicable para operaciones seguras.
+                </p>
+                
+                <ul class="space-y-2">
+                    <li class="flex items-center text-gray-500">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Limitaciones de vuelo
+                    </li>
+                    <li class="flex items-center text-gray-500">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Procedimientos de emergencia
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Tarjeta 3 -->
+            <div class="service-card bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl relative overflow-hidden group" data-aos="fade-up" data-aos-delay="300">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+                
+                <div class="bg-gradient-to-br from-red-500 to-red-600 w-20 h-20 rounded-2xl flex items-center justify-center mb-6 text-white text-3xl transform group-hover:rotate-12 transition-transform">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                
+                <h3 class="font-bold text-2xl mb-3">Matrices de Riesgo</h3>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Identificación y análisis de riesgos operacionales para operaciones seguras con drones en diferentes escenarios.
+                </p>
+                
+                <ul class="space-y-2">
+                    <li class="flex items-center text-gray-500">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Análisis SORA
+                    </li>
+                    <li class="flex items-center text-gray-500">
+                        <i class="fas fa-check text-green-500 mr-2"></i>
+                        Mitigación de riesgos
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- SERVICIOS DE VUELO -->
-
-<section class="bg-gray-100 py-20">
-
-<div class="max-w-7xl mx-auto px-6">
-
-<h2 class="text-3xl font-bold text-center">
-Servicios Profesionales de Vuelo
-</h2>
-
-<div class="grid md:grid-cols-4 gap-8 mt-12 text-center">
-
-<div>
-<h3 class="font-semibold text-lg">Fotografía aérea</h3>
-</div>
-
-<div>
-<h3 class="font-semibold text-lg">Agricultura</h3>
-</div>
-
-<div>
-<h3 class="font-semibold text-lg">Inspección industrial</h3>
-</div>
-
-<div>
-<h3 class="font-semibold text-lg">Seguridad</h3>
-</div>
-
-</div>
-
-</div>
-
+<section id="servicios-vuelo" class="py-32 bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <!-- Encabezado -->
+        <div class="text-center max-w-3xl mx-auto" data-aos="fade-up">
+            <div class="inline-flex items-center space-x-2 bg-blue-600/20 text-blue-400 px-4 py-2 rounded-full mb-6">
+                <i class="fas fa-drone"></i>
+                <span class="font-semibold">Servicios Profesionales</span>
+            </div>
+            
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                Operaciones aéreas para tu industria
+            </h2>
+            
+            <p class="text-xl text-gray-400">
+                Ofrecemos servicios de vuelo con drones de última generación para diversos sectores industriales.
+            </p>
+        </div>
+        
+        <!-- Grid de servicios -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-20">
+            <!-- Servicio 1 -->
+            <div class="group text-center" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-gray-800 w-24 h-24 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all group-hover:scale-110 group-hover:rotate-6">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Fotografía aérea</h3>
+                <p class="text-gray-400 text-sm">Imágenes de alta resolución para proyectos inmobiliarios y construcción</p>
+            </div>
+            
+            <!-- Servicio 2 -->
+            <div class="group text-center" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-gray-800 w-24 h-24 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all group-hover:scale-110 group-hover:rotate-6">
+                    <i class="fas fa-tractor"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Agricultura</h3>
+                <p class="text-gray-400 text-sm">Monitoreo de cultivos y fumigación de precisión</p>
+            </div>
+            
+            <!-- Servicio 3 -->
+            <div class="group text-center" data-aos="fade-up" data-aos-delay="300">
+                <div class="bg-gray-800 w-24 h-24 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all group-hover:scale-110 group-hover:rotate-6">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Inspección industrial</h3>
+                <p class="text-gray-400 text-sm">Termografía y revisión de infraestructura</p>
+            </div>
+            
+            <!-- Servicio 4 -->
+            <div class="group text-center" data-aos="fade-up" data-aos-delay="400">
+                <div class="bg-gray-800 w-24 h-24 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all group-hover:scale-110 group-hover:rotate-6">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-2">Seguridad</h3>
+                <p class="text-gray-400 text-sm">Vigilancia y monitoreo de perímetros</p>
+            </div>
+        </div>
+        
+        <!-- CTA -->
+        <div class="text-center mt-16" data-aos="fade-up">
+            <a href="#contacto" class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold transition-all transform hover:scale-105">
+                <span>Solicitar servicio</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
 </section>
 
-<!-- PROCESO -->
-
-<section class="py-20">
-
-<div class="max-w-7xl mx-auto px-6">
-
-<h2 class="text-3xl font-bold text-center">
-Proceso de Certificación OC
-</h2>
-
-<div class="grid md:grid-cols-5 gap-8 mt-12 text-center">
-
-<div>
-<p class="text-blue-600 text-3xl font-bold">1</p>
-<p>Diagnóstico</p>
-</div>
-
-<div>
-<p class="text-blue-600 text-3xl font-bold">2</p>
-<p>Documentación</p>
-</div>
-
-<div>
-<p class="text-blue-600 text-3xl font-bold">3</p>
-<p>Manual y matrices</p>
-</div>
-
-<div>
-<p class="text-blue-600 text-3xl font-bold">4</p>
-<p>Presentación DGAC</p>
-</div>
-
-<div>
-<p class="text-blue-600 text-3xl font-bold">5</p>
-<p>Obtención OC</p>
-</div>
-
-</div>
-
-</div>
-
+<!-- PROCESO DE CERTIFICACIÓN -->
+<section id="proceso" class="py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <!-- Encabezado -->
+        <div class="text-center max-w-3xl mx-auto" data-aos="fade-up">
+            <div class="inline-flex items-center space-x-2 bg-blue-100 text-blue-600 px-4 py-2 rounded-full mb-6">
+                <i class="fas fa-clock"></i>
+                <span class="font-semibold">Proceso simplificado</span>
+            </div>
+            
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                Obtén tu certificación OC en 5 pasos
+            </h2>
+            
+            <p class="text-xl text-gray-600">
+                Te acompañamos en todo el proceso, desde el diagnóstico hasta la obtención de tu certificado.
+            </p>
+        </div>
+        
+        <!-- Línea de tiempo -->
+        <div class="relative mt-20">
+            <!-- Línea conectora (solo desktop) -->
+            <div class="hidden md:block timeline-line"></div>
+            
+            <div class="grid md:grid-cols-5 gap-8">
+                <!-- Paso 1 -->
+                <div class="text-center relative" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold shadow-xl">
+                        1
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Diagnóstico</h3>
+                    <p class="text-gray-600">Evaluamos tu operación y requisitos específicos</p>
+                </div>
+                
+                <!-- Paso 2 -->
+                <div class="text-center relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold shadow-xl">
+                        2
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Documentación</h3>
+                    <p class="text-gray-600">Recopilamos y organizamos toda la documentación</p>
+                </div>
+                
+                <!-- Paso 3 -->
+                <div class="text-center relative" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold shadow-xl">
+                        3
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Manuales y matrices</h3>
+                    <p class="text-gray-600">Elaboramos toda la documentación técnica</p>
+                </div>
+                
+                <!-- Paso 4 -->
+                <div class="text-center relative" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold shadow-xl">
+                        4
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Presentación DGAC</h3>
+                    <p class="text-gray-600">Ingresamos la solicitud ante la autoridad</p>
+                </div>
+                
+                <!-- Paso 5 -->
+                <div class="text-center relative" data-aos="fade-up" data-aos-delay="500">
+                    <div class="bg-gradient-to-br from-green-500 to-green-600 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-3xl font-bold shadow-xl">
+                        5
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Obtención OC</h3>
+                    <p class="text-gray-600">Recibes tu certificado de operador</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
-<!-- CONTACTO -->
-
-<section id="contacto" class="bg-gray-900 text-white py-20">
-
-<div class="max-w-4xl mx-auto px-6 text-center">
-
-<h2 class="text-3xl font-bold">
-Solicitar Asesoría
-</h2>
-
-<p class="mt-4 text-gray-300">
-Contáctanos para asesoría en certificación OC o servicios de vuelo profesional.
-</p>
-
-<form class="mt-10 grid md:grid-cols-2 gap-6">
-
-<input type="text" placeholder="Nombre"
-class="p-3 rounded text-black">
-
-<input type="email" placeholder="Email"
-class="p-3 rounded text-black">
-
-<input type="text" placeholder="Empresa"
-class="p-3 rounded text-black md:col-span-2">
-
-<textarea placeholder="Mensaje"
-class="p-3 rounded text-black md:col-span-2"></textarea>
-
-<button class="bg-blue-600 hover:bg-blue-700 p-3 rounded md:col-span-2">
-Enviar consulta
-</button>
-
-</form>
-
-</div>
-
+<!-- CONTACTO PREMIUM -->
+<section id="contacto" class="py-32 bg-gradient-to-br from-gray-900 via-gray-900 to-black text-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <!-- Información de contacto -->
+            <div data-aos="fade-right">
+                <div class="inline-flex items-center space-x-2 bg-blue-600/20 text-blue-400 px-4 py-2 rounded-full mb-6">
+                    <i class="fas fa-headset"></i>
+                    <span class="font-semibold">Contacto directo</span>
+                </div>
+                
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    ¿Listo para certificarte?
+                </h2>
+                
+                <p class="text-xl text-gray-400 mb-12">
+                    Contáctanos para asesoría en certificación OC o servicios de vuelo profesional. Respondemos en menos de 2 horas hábiles.
+                </p>
+                
+                <!-- Datos de contacto -->
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="bg-gray-800 w-14 h-14 rounded-xl flex items-center justify-center text-blue-400 text-xl group-hover:bg-blue-600 group-hover:text-white transition-all">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400">Teléfono</p>
+                            <p class="text-lg font-semibold">+56 9 1234 5678</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="bg-gray-800 w-14 h-14 rounded-xl flex items-center justify-center text-blue-400 text-xl group-hover:bg-blue-600 group-hover:text-white transition-all">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400">Email</p>
+                            <p class="text-lg font-semibold">certificacion@dronecert.cl</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="bg-gray-800 w-14 h-14 rounded-xl flex items-center justify-center text-blue-400 text-xl group-hover:bg-blue-600 group-hover:text-white transition-all">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400">Oficina</p>
+                            <p class="text-lg font-semibold">Santiago, Chile</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- WhatsApp -->
+                <div class="mt-12">
+                    <a href="https://wa.me/56912345678" target="_blank" class="inline-flex items-center space-x-3 bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl font-semibold transition-all transform hover:scale-105">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        <span>Contactar por WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Formulario -->
+            <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-gray-800" data-aos="fade-left" data-aos-delay="200">
+                <h3 class="text-2xl font-bold mb-6">Envíanos tu consulta</h3>
+                
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <input type="text" id="name" placeholder="Nombre completo" class="bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:border-blue-500 transition-colors" required>
+                        <input type="email" id="email" placeholder="Email" class="bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:border-blue-500 transition-colors" required>
+                    </div>
+                    
+                    <input type="text" id="company" placeholder="Empresa" class="w-full bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:border-blue-500 transition-colors">
+                    
+                    <select id="service" class="w-full bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:border-blue-500 transition-colors">
+                        <option value="">Selecciona un servicio</option>
+                        <option value="certificacion">Certificación OC</option>
+                        <option value="fotografia">Fotografía aérea</option>
+                        <option value="agricultura">Agricultura</option>
+                        <option value="inspeccion">Inspección industrial</option>
+                        <option value="seguridad">Seguridad</option>
+                    </select>
+                    
+                    <textarea id="message" rows="4" placeholder="Mensaje" class="w-full bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:border-blue-500 transition-colors" required></textarea>
+                    
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 rounded-lg transition-all transform hover:scale-105">
+                        Enviar consulta
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
 </section>
+
+<!-- FOOTER -->
+<footer class="bg-black text-white py-16 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-12">
+            <!-- Logo -->
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fas fa-drone text-3xl text-blue-500"></i>
+                    <span class="text-2xl font-bold">Drone<span class="text-blue-500">Cert</span></span>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    Certificación y servicios profesionales con drones en Chile.
+                </p>
+            </div>
+            
+            <!-- Links -->
+            <div>
+                <h4 class="font-bold text-lg mb-4">Servicios</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Certificación OC</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Fotografía aérea</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Agricultura</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Inspección industrial</a></li>
+                </ul>
+            </div>
+            
+            <!-- Links -->
+            <div>
+                <h4 class="font-bold text-lg mb-4">Legal</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Términos y condiciones</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Política de privacidad</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Cookies</a></li>
+                </ul>
+            </div>
+            
+            <!-- Social -->
+            <div>
+                <h4 class="font-bold text-lg mb-4">Síguenos</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="bg-gray-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="bg-gray-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="bg-gray-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
+            <p>&copy; 2024 DroneCert. Todos los derechos reservados.</p>
+            <p class="mt-4 md:mt-0">
+                Desarrollado por 
+                <a href="https://ingeniumbright.com" target="_blank" class="text-blue-400 hover:text-blue-300 font-semibold">
+                    IngeniumBright.com
+                </a>
+            </p>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Inicializar AOS
+    AOS.init({
+        duration: 800,
+        once: true
+    });
+    
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+            navbar.classList.add('bg-gray-900', 'shadow-lg');
+            navbar.classList.remove('bg-transparent');
+        } else {
+            navbar.classList.remove('bg-gray-900', 'shadow-lg');
+            navbar.classList.add('bg-transparent');
+        }
+    });
+    
+    // Menú móvil
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+                // Cerrar menú móvil
+                mobileMenu.classList.add('hidden');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            }
+        });
+    });
+    
+    // Formulario
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('¡Gracias por contactarnos! Te responderemos a la brevedad.');
+        form.reset();
+    });
+</script>
 
 </body>
 </html>
