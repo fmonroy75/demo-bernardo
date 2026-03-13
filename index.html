@@ -6,76 +6,159 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Asesoría AOC y Operaciones con Drones</title>
+<title>Consultoría AOC y Operaciones con Drones</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
 
 body{
-font-family: 'Inter', sans-serif;
+font-family:'Inter',sans-serif;
+background:black;
 }
 
-.video-overlay{
-background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.95));
-}
+/* glass cards */
 
 .glass{
-backdrop-filter: blur(12px);
-background: rgba(255,255,255,0.05);
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
 border:1px solid rgba(255,255,255,0.1);
+}
+
+/* reveal animation */
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* radar animation */
+
+.radar{
+position:absolute;
+width:650px;
+height:650px;
+border-radius:50%;
+border:2px solid rgba(0,255,170,0.3);
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+animation:radarSpin 10s linear infinite;
+}
+.radar::after{
+content:"";
+position:absolute;
+width:20px;
+height:20px;
+background:#00ffaa;
+border-radius:50%;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+box-shadow:0 0 20px #00ffaa,0 0 40px #00ffaa;
+}
+@keyframes radarSpin{
+
+0%{transform:translate(-50%,-50%) rotate(0deg);}
+100%{transform:translate(-50%,-50%) rotate(360deg);}
+
+}
+
+/* footer glow */
+
+.footer-link{
+
+position:relative;
+transition:0.3s;
+
+}
+
+.footer-link:hover{
+
+color:#ff7a18;
+
+text-shadow:
+0 0 8px rgba(255,140,0,0.8),
+0 0 20px rgba(255,140,0,0.6);
+
 }
 
 </style>
 
 </head>
 
-<body class="bg-black text-white">
+<body class="text-white">
 
 <!-- NAVBAR -->
 
-<header class="fixed w-full z-50 bg-black/70 backdrop-blur">
+<header class="fixed w-full bg-black/70 backdrop-blur z-50">
 
-<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
 
 <h1 class="font-bold text-lg">
 AOC Drone Consulting
 </h1>
 
-<nav class="hidden md:flex gap-8 text-sm">
+<nav class="hidden md:flex gap-10 text-sm font-medium">
 
-<a href="#asesor" class="hover:text-blue-400">Asesoría</a>
-<a href="#documentacion" class="hover:text-blue-400">Documentación</a>
-<a href="#proceso" class="hover:text-blue-400">Proceso</a>
-<a href="#drones" class="hover:text-blue-400">Drones</a>
-<a href="#contacto" class="hover:text-blue-400">Contacto</a>
-
-</nav>
+    <a href="#asesoria"
+    class="hover:text-blue-400 transition duration-300 relative group">
+    Asesoría
+    <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+    </a>
+    
+    <a href="#normativa"
+    class="hover:text-blue-400 transition duration-300 relative group">
+    Normativa
+    <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+    </a>
+    
+    <a href="#servicios"
+    class="hover:text-blue-400 transition duration-300 relative group">
+    Documentación
+    <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+    </a>
+    
+    <a href="#proceso"
+    class="hover:text-blue-400 transition duration-300 relative group">
+    Proceso
+    <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+    </a>
+    
+    <a href="#contacto"
+    class="hover:text-blue-400 transition duration-300 relative group">
+    Contacto
+    <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+    </a>
+    
+    </nav>
 
 </div>
 
 </header>
 
-
-<!-- HERO VIDEO -->
+<!-- HERO -->
 
 <section class="relative h-screen flex items-center justify-center text-center overflow-hidden">
 
 <img
-src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=1920&q=80"
+src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=2000&q=80"
 class="absolute w-full h-full object-cover"
 />
 
-<video autoplay muted loop playsinline class="absolute w-full h-full object-cover opacity-70">
-<source src="https://cdn.coverr.co/videos/coverr-drone-flying-over-mountains-1575/1080p.mp4">
-</video>
-
 <div class="absolute inset-0 bg-black/70"></div>
 
-<div class="relative z-10 max-w-4xl px-6 reveal opacity-0 translate-y-10 transition duration-1000">
+<div class="radar"></div>
+
+<div class="relative z-10 max-w-4xl px-6">
 
 <h1 class="text-5xl md:text-6xl font-bold">
 
@@ -86,75 +169,88 @@ y Operaciones Profesionales con Drones
 
 <p class="mt-6 text-lg text-gray-300">
 
-Asesoría especializada para empresas que necesitan obtener y mantener su Certificado de Operador Aéreo ante la Dirección General de Aeronáutica Civil de Chile.
+Asesoría especializada para empresas que requieren certificación
+ante la Dirección General de Aeronáutica Civil de Chile.
 
 </p>
 
-<div class="mt-10 flex justify-center gap-6">
-
 <a href="#contacto"
-class="bg-blue-600 px-8 py-4 rounded-xl hover:bg-blue-700 transition">
+class="mt-8 inline-block bg-blue-600 px-8 py-4 rounded-xl hover:bg-blue-700 transition">
+
 Solicitar asesoría
-</a>
 
-<a href="#proceso"
-class="border border-gray-500 px-8 py-4 rounded-xl hover:bg-gray-800 transition">
-Ver proceso
 </a>
-
-</div>
 
 </div>
 
 </section>
 
 
-<!-- QUE HACE UN ASESOR -->
+<!-- POR QUE ELEGIRNOS -->
 
-<section id="asesor" class="py-24 bg-black">
+<section id="asesoria" class="py-24">
 
 <div class="max-w-6xl mx-auto px-6">
 
 <h2 class="text-4xl font-bold text-center">
 
-¿Qué hace un asesor de AOC?
+¿Por qué elegir nuestra asesoría?
 
 </h2>
 
-<p class="mt-6 text-gray-400 text-center max-w-3xl mx-auto">
-
-Un asesor de AOC guía y acompaña a las empresas durante todo el proceso para obtener y mantener el Certificado de Operador Aéreo ante la DGAC, especialmente en operaciones con drones y trabajos aéreos comerciales.
-
-</p>
-
 <div class="grid md:grid-cols-3 gap-10 mt-16">
 
-<div class="glass p-8 rounded-xl">
+<div class="glass p-8 rounded-xl text-center reveal">
 
-<h3 class="text-xl font-bold">Interpretación normativa</h3>
+<svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M2 16l20-5-20-5v4l15 1-15 1v4z"/>
+</svg>
 
-<p class="mt-4 text-gray-400">
-Interpretación de normativa aeronáutica vigente como DAN 119, DAN 137 y DAN 151, traduciendo los requisitos regulatorios en procedimientos prácticos para la empresa.
+<h3 class="mt-4 text-xl font-bold">
+Experiencia Aeronáutica
+</h3>
+
+<p class="mt-3 text-gray-400">
+Interpretación de normativa DGAC y planificación de operaciones
+aéreas con drones para empresas.
 </p>
 
 </div>
 
-<div class="glass p-8 rounded-xl">
 
-<h3 class="text-xl font-bold">Estrategia de certificación</h3>
+<div class="glass p-8 rounded-xl text-center reveal">
 
-<p class="mt-4 text-gray-400">
-Diseño de la estrategia de certificación: tipo de operación a declarar, flota a registrar, estructura organizacional mínima y alcance del futuro AOC.
+<svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+<path stroke-linecap="round" stroke-width="2"
+d="M9 12l2 2 4-4"/>
+</svg>
+
+<h3 class="mt-4 text-xl font-bold">
+Certificación AOC
+</h3>
+
+<p class="mt-3 text-gray-400">
+Preparación completa para obtener el Certificado
+de Operador Aéreo ante la DGAC.
 </p>
 
 </div>
 
-<div class="glass p-8 rounded-xl">
 
-<h3 class="text-xl font-bold">Preparación documental</h3>
+<div class="glass p-8 rounded-xl text-center reveal">
 
-<p class="mt-4 text-gray-400">
-Preparación de carta de intención, antecedentes legales de la empresa, fichas de aeronaves o RPAS, pólizas de seguro y matrices de riesgo.
+<svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+<circle cx="12" cy="12" r="10" stroke-width="2"/>
+</svg>
+
+<h3 class="mt-4 text-xl font-bold">
+Gestión Operacional
+</h3>
+
+<p class="mt-3 text-gray-400">
+Desarrollo de manuales operacionales,
+procedimientos y documentación técnica.
 </p>
 
 </div>
@@ -166,52 +262,50 @@ Preparación de carta de intención, antecedentes legales de la empresa, fichas 
 </section>
 
 
-<!-- DOCUMENTACION -->
+<!-- NORMATIVA -->
 
-<section id="documentacion" class="py-24 bg-gray-950">
+<section id="normativa" class="py-24 bg-gray-950">
 
-<div class="max-w-7xl mx-auto px-6">
+<div class="max-w-6xl mx-auto px-6">
 
 <h2 class="text-4xl font-bold text-center">
-
-Documentación Operacional
-
+Normativa Aeronáutica
 </h2>
-
-<p class="text-center text-gray-400 mt-4 max-w-2xl mx-auto">
-
-Elaboración y control de toda la documentación exigida por la DGAC para operaciones aeronáuticas.
-
-</p>
 
 <div class="grid md:grid-cols-3 gap-10 mt-16">
 
-<div class="glass p-8 rounded-xl">
+<div class="glass p-8 rounded-xl text-center reveal">
 
-<h3 class="text-xl font-bold">Manual General de Operaciones</h3>
+<div class="text-blue-500 text-5xl font-bold">119</div>
 
-<p class="mt-4 text-gray-400">
-Definición de procedimientos de vuelo, roles del personal, mantenimiento y gestión de seguridad operacional.
+<h3 class="mt-4 text-xl font-bold">DAN 119</h3>
+
+<p class="mt-2 text-gray-400">
+Regulación para la certificación de operadores aéreos.
 </p>
 
 </div>
 
-<div class="glass p-8 rounded-xl">
+<div class="glass p-8 rounded-xl text-center reveal">
 
-<h3 class="text-xl font-bold">Control documental</h3>
+<div class="text-blue-500 text-5xl font-bold">137</div>
 
-<p class="mt-4 text-gray-400">
-Gestión de manuales, registros de vuelo, bitácoras de mantenimiento y evidencias de capacitación.
+<h3 class="mt-4 text-xl font-bold">DAN 137</h3>
+
+<p class="mt-2 text-gray-400">
+Normativa para trabajos aéreos especializados.
 </p>
 
 </div>
 
-<div class="glass p-8 rounded-xl">
+<div class="glass p-8 rounded-xl text-center reveal">
 
-<h3 class="text-xl font-bold">Registro de aeronaves</h3>
+<div class="text-blue-500 text-5xl font-bold">151</div>
 
-<p class="mt-4 text-gray-400">
-Aseguramos que los RPAS o aeronaves estén correctamente registrados y vinculados al operador ante la DGAC.
+<h3 class="mt-4 text-xl font-bold">DAN 151</h3>
+
+<p class="mt-2 text-gray-400">
+Regulación de operaciones con drones (RPAS).
 </p>
 
 </div>
@@ -222,70 +316,158 @@ Aseguramos que los RPAS o aeronaves estén correctamente registrados y vinculado
 
 </section>
 
+<!-- QUE HACE UN ASESOR -->
+<section class="py-24 bg-black">
 
-<!-- PROCESO DGAC -->
+    <div class="max-w-6xl mx-auto px-6">
+    
+    <h2 class="text-4xl font-bold text-center">
+    ¿Qué hace un asesor de AOC?
+    </h2>
+    
+    <p class="mt-6 text-gray-400 text-center max-w-3xl mx-auto">
+    Un asesor de AOC guía y acompaña a las empresas durante todo el proceso para obtener y mantener su Certificado de Operador Aéreo, interpretando la normativa aeronáutica y transformándola en requisitos operacionales claros.
+    </p>
+    
+    <div class="grid md:grid-cols-3 gap-10 mt-16">
+    
+    <div class="glass p-8 rounded-xl reveal text-center">
+    
+    <h3 class="font-bold text-xl">
+    Interpretación normativa
+    </h3>
+    
+    <p class="mt-4 text-gray-400">
+    Aplicación práctica de normativa aeronáutica y requisitos regulatorios para operaciones comerciales.
+    </p>
+    
+    </div>
+    
+    <div class="glass p-8 rounded-xl reveal text-center">
+    
+    <h3 class="font-bold text-xl">
+    Estrategia de certificación
+    </h3>
+    
+    <p class="mt-4 text-gray-400">
+    Definición del tipo de operación, flota a registrar, estructura organizacional y alcance del AOC.
+    </p>
+    
+    </div>
+    
+    <div class="glass p-8 rounded-xl reveal text-center">
+    
+    <h3 class="font-bold text-xl">
+    Preparación documental
+    </h3>
+    
+    <p class="mt-4 text-gray-400">
+    Preparación de carta de intención, antecedentes legales, fichas de aeronaves y matrices de riesgo.
+    </p>
+    
+    </div>
+    
+    </div>
+    
+    </div>
+    
+    </section>    
+    <!-- DOCUMENTACION -->
+    <section id="servicios" class="py-24 bg-gray-950">
 
-<section id="proceso" class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+        
+        <h2 class="text-4xl font-bold text-center">
+        Documentación Operacional
+        </h2>
+        
+        <p class="text-center text-gray-400 mt-4 max-w-2xl mx-auto">
+        Elaboración completa de la documentación exigida para certificación y operación aeronáutica.
+        </p>
+        
+        <div class="grid md:grid-cols-3 gap-10 mt-16">
+        
+        <div class="glass p-8 rounded-xl reveal text-center">
+        
+        <h3 class="font-bold text-xl">
+        Manual General de Operaciones
+        </h3>
+        
+        <p class="mt-4 text-gray-400">
+        Definición de procedimientos de vuelo, roles del personal, mantenimiento y seguridad operacional.
+        </p>
+        
+        </div>
+        
+        <div class="glass p-8 rounded-xl reveal text-center">
+        
+        <h3 class="font-bold text-xl">
+        Matrices de riesgo
+        </h3>
+        
+        <p class="mt-4 text-gray-400">
+        Análisis de riesgo operacional y procedimientos para operaciones seguras con aeronaves y RPAS.
+        </p>
+        
+        </div>
+        
+        <div class="glass p-8 rounded-xl reveal text-center">
+        
+        <h3 class="font-bold text-xl">
+        Control documental
+        </h3>
+        
+        <p class="mt-4 text-gray-400">
+        Gestión de registros de vuelo, bitácoras de mantenimiento y evidencias de capacitación.
+        </p>
+        
+        </div>
+        
+        </div>
+        
+        </div>
+        
+        </section>
+<!-- PROCESO -->
+
+<section id="proceso" class="py-24">
 
 <div class="max-w-6xl mx-auto px-6 text-center">
 
 <h2 class="text-4xl font-bold">
 
-Proceso de Certificación AOC
+Proceso de Certificación
 
 </h2>
 
-<div class="grid md:grid-cols-5 gap-10 mt-16">
+<div class="grid md:grid-cols-5 gap-8 mt-16">
 
-<div>
+<div class="reveal">
 <p class="text-blue-500 text-4xl font-bold">01</p>
-<p class="mt-2 text-gray-400">Diagnóstico</p>
+<p class="text-gray-400 mt-2">Diagnóstico</p>
 </div>
 
-<div>
+<div class="reveal">
 <p class="text-blue-500 text-4xl font-bold">02</p>
-<p class="mt-2 text-gray-400">Preparación documental</p>
+<p class="text-gray-400 mt-2">Documentación</p>
 </div>
 
-<div>
+<div class="reveal">
 <p class="text-blue-500 text-4xl font-bold">03</p>
-<p class="mt-2 text-gray-400">Ingreso solicitud</p>
+<p class="text-gray-400 mt-2">Solicitud</p>
 </div>
 
-<div>
+<div class="reveal">
 <p class="text-blue-500 text-4xl font-bold">04</p>
-<p class="mt-2 text-gray-400">Auditoría DGAC</p>
+<p class="text-gray-400 mt-2">Auditoría DGAC</p>
 </div>
 
-<div>
+<div class="reveal">
 <p class="text-blue-500 text-4xl font-bold">05</p>
-<p class="mt-2 text-gray-400">Obtención AOC</p>
+<p class="text-gray-400 mt-2">Obtención AOC</p>
 </div>
 
 </div>
-
-</div>
-
-</section>
-
-
-<!-- DRONES -->
-
-<section id="drones" class="py-24 bg-gray-950">
-
-<div class="max-w-6xl mx-auto px-6 text-center">
-
-<h2 class="text-4xl font-bold">
-
-Especialización en drones y trabajos aéreos
-
-</h2>
-
-<p class="mt-6 text-gray-400 max-w-3xl mx-auto">
-
-Asesoría para empresas que realizan operaciones con drones en seguridad, inspección industrial, fotografía aérea, agricultura o monitoreo territorial.
-
-</p>
 
 </div>
 
@@ -294,24 +476,23 @@ Asesoría para empresas que realizan operaciones con drones en seguridad, inspec
 
 <!-- CONTACTO -->
 
-<section id="contacto" class="py-24 bg-black">
+<section id="contacto" class="py-24 bg-gray-950">
 
-<div class="max-w-4xl mx-auto px-6 text-center">
+<div class="max-w-3xl mx-auto px-6 text-center">
 
 <h2 class="text-4xl font-bold">
 Solicitar asesoría
 </h2>
 
-<form class="grid md:grid-cols-2 gap-6 mt-10">
+<form class="grid gap-6 mt-10">
 
 <input type="text" placeholder="Nombre" class="p-3 rounded text-black">
 <input type="email" placeholder="Email" class="p-3 rounded text-black">
+<input type="text" placeholder="Empresa" class="p-3 rounded text-black">
 
-<input type="text" placeholder="Empresa" class="p-3 rounded text-black md:col-span-2">
+<textarea placeholder="Mensaje" class="p-3 rounded text-black"></textarea>
 
-<textarea placeholder="Mensaje" class="p-3 rounded text-black md:col-span-2"></textarea>
-
-<button class="bg-blue-600 hover:bg-blue-700 p-3 rounded md:col-span-2">
+<button class="bg-blue-600 hover:bg-blue-700 p-3 rounded">
 Enviar consulta
 </button>
 
@@ -324,18 +505,43 @@ Enviar consulta
 
 <!-- FOOTER -->
 
-<footer class="bg-black py-12">
+<footer class="bg-black py-16">
 
-<div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+<div class="max-w-6xl mx-auto px-6 text-center">
 
-<p>&copy; 2024 Kalenda. Todos los derechos reservados.</p>
+<h3 class="text-xl font-semibold text-gray-300">
+Consultoría Aeronáutica y Operaciones con Drones
+</h3>
 
-<p class="mt-2 text-sm">
-Desarrollado por
-<a href="https://www.ingeniumbright.com" target="_blank" class="hover:text-orange-500 transition">
-IngeniumBright
-</a>
+<p class="text-gray-500 mt-3">
+Especialistas en certificación AOC y normativa DGAC en Chile.
 </p>
+
+<div class="mt-12 border-t border-gray-800 pt-8 text-gray-400">
+
+<p>
+© 2024 AOC Drone Consulting · Todos los derechos reservados
+</p>
+
+<p class="mt-3 text-sm">
+
+Sitio desarrollado con ingeniería web por
+
+<a href="https://www.ingeniumbright.com"
+target="_blank"
+class="footer-link font-semibold">
+
+IngeniumBright
+
+</a>
+
+</p>
+
+<p class="text-xs text-gray-600 mt-4">
+Innovación digital · desarrollo web · soluciones tecnológicas
+</p>
+
+</div>
 
 </div>
 
@@ -344,24 +550,35 @@ IngeniumBright
 
 <script>
 
-const observer = new IntersectionObserver(entries => {
-
-entries.forEach(entry => {
-
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
 if(entry.isIntersecting){
-
-entry.target.classList.remove('opacity-0','translate-y-10')
-entry.target.classList.add('opacity-100','translate-y-0')
-
+entry.target.classList.add("active")
 }
-
+})
 })
 
-})
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el))
 
 </script>
+<script>
 
+    window.addEventListener("scroll", function(){
+    
+    const nav = document.querySelector("header")
+    
+    if(window.scrollY > 50){
+    
+    nav.classList.add("bg-black","shadow-lg")
+    
+    }else{
+    
+    nav.classList.remove("shadow-lg")
+    
+    }
+    
+    })
+    
+    </script>
 </body>
 </html>
